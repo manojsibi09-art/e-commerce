@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-Commerce Demo</title>
+
+<style>
+    /* ------------------------ NAVBAR -------------------------- */
+    .navbar {
+        background: #2874f0;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #fff;
+    }
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+    }
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+    }
+    .nav-links a:hover {
+        text-decoration: underline;
+    }
+
+    /* ------------------------ FORMS -------------------------- */
+    form {
+        margin: 20px 0;
+        padding: 15px;
+        border: 1px solid #ccc;
+        width: 300px;
+        border-radius: 8px;
+    }
+    form input {
+        width: 95%;
+        margin-bottom: 10px;
+        padding: 8px;
+    }
+    form button {
+        width: 100%;
+        padding: 8px;
+        background: #2874f0;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    /* ------------------------ DASHBOARD -------------------------- */
+    .dashboard {
+        padding: 20px;
+    }
+    .grid-menu {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+    .card {
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        cursor: pointer;
+        background: #fafafa;
+        transition: 0.2s;
+    }
+    .card:hover {
+        background: #e3f0ff;
+        border-color: #2874f0;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- ======================== NAVIGATION MENU ========================= -->
+<nav class="navbar">
+    <div class="logo">MyShop</div>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#about">About Us</a></li>
+    </ul>
+</nav>
+
+<br>
+
+<!-- ======================== REGISTRATION FORM ========================= -->
+<h2>User Registration</h2>
+<form id="registerForm">
+    <input type="text" id="regName" placeholder="Full Name">
+    <input type="email" id="regEmail" placeholder="Email">
+    <input type="password" id="regPassword" placeholder="Password">
+    <button type="submit">Register</button>
+</form>
+<p id="regMessage"></p>
+
+<!-- ======================== LOGIN FORM ========================= -->
+<h2>Login</h2>
+<form id="loginForm">
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+    <button type="submit">Login</button>
+</form>
+<p id="loginMessage"></p>
+
+<!-- ======================== DASHBOARD SECTION ========================= -->
+<section class="dashboard">
+    <h2>Your Account</h2>
+
+    <div class="grid-menu">
+
+        <div class="card">
+            <h3>My Orders</h3>
+            <p>Track, return or buy items again.</p>
+        </div>
+
+        <div class="card">
+            <h3>Wishlist</h3>
+            <p>Your saved items.</p>
+        </div>
+
+        <div class="card">
+            <h3>Comments & Reviews</h3>
+            <p>Rate products you purchased.</p>
+        </div>
+
+        <div class="card">
+            <h3>Customer Care</h3>
+            <p>Get help & support.</p>
+        </div>
+
+        <div class="card">
+            <h3>Report an Issue</h3>
+            <p>Report damaged items or delivery problems.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ======================== JAVASCRIPT VALIDATION ========================= -->
+<script>
+    // -------- Registration Validation --------
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let name = document.getElementById("regName").value.trim();
+        let email = document.getElementById("regEmail").value.trim();
+        let pass = document.getElementById("regPassword").value.trim();
+        let msg = document.getElementById("regMessage");
+
+        if (!name || !email || !pass) {
+            msg.textContent = "All fields are required.";
+            msg.style.color = "red";
+            return;
+        }
+        if (pass.length < 6) {
+            msg.textContent = "Password must be at least 6 characters.";
+            msg.style.color = "red";
+            return;
+        }
+
+        msg.textContent = "Registration Successful!";
+        msg.style.color = "green";
+    });
+
+    // -------- Login Validation --------
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        let email = document.getElementById("loginEmail").value.trim();
+        let pass = document.getElementById("loginPassword").value.trim();
+        let msg = document.getElementById("loginMessage");
+
+        if (!email || !pass) {
+            msg.textContent = "Please enter email and password.";
+            msg.style.color = "red";
+            return;
+        }
+
+        msg.textContent = "Login Successful!";
+        msg.style.color = "green";
+    });
+</script>
+
+</body>
+</html>
